@@ -4330,3 +4330,31 @@ function htmlToSpacedText(html) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
+
+// ═══════════════════════════════════════════════════════════════
+// 🗑️ REMOVE "MESSAGE" OPTION from the admin panel (sidebar + mobile nav + its page)
+// ═══════════════════════════════════════════════════════════════
+(function removeMessageSection() {
+    function letters(s) { return String(s || '').replace(/[^A-Za-z]/g, '').toLowerCase(); }
+    function isMsg(el) {
+        var pg = String((el.dataset && el.dataset.page) || '').toLowerCase();
+        var t = letters(el.textContent);
+        return pg === 'message' || pg === 'messages' || t === 'message' || t === 'messages';
+    }
+    function sweep() {
+        try {
+            document.querySelectorAll('.nav-item, .nav-item-mobile, .sidebar-nav button, .sidebar-nav a, .mobile-bottom-nav button, .mobile-bottom-nav a').forEach(function(el) {
+                if (!isMsg(el)) return;
+                var pg = el.dataset && el.dataset.page;
+                if (pg) { var page = document.getElementById('page-' + pg); if (page) page.remove(); }
+                el.remove();
+            });
+            ['page-message', 'page-messages'].forEach(function(id) {
+                var p = document.getElementById(id); if (p) p.remove();
+            });
+        } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep); else sweep();
+    // nav items are also injected later by other scripts → keep sweeping for a few seconds
+    [300, 900, 2000, 4000].forEach(function(ms) { setTimeout(sweep, ms); });
+})();
