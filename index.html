@@ -2747,11 +2747,64 @@ button,
     <link rel="icon" type="image/png" href="logo-og.png">
     <link rel="shortcut icon" type="image/png" href="logo-og.png">
     <link rel="apple-touch-icon" href="logo-og.png">
-<base target="_blank">
     
-<base target="_blank">
-<base target="_blank">
-<base target="_blank">
+
+<style id="endless-fixes-v2">
+/* ===== weather ===== */
+#weather{display:inline-flex;align-items:center;gap:5px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== performance: no infinite repaint animations, no heavy blur ===== */
+.top-bar::before,footer::before,.hero-content .category::before{animation:none!important;}
+.ticker-inner{will-change:transform;}
+@media (max-width:1023px){
+  .main-header,.main-header.scrolled,[data-theme="dark"] .main-header,[data-theme="dark"] .main-header.scrolled{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface)!important;}
+  .modal-overlay,.mobile-overlay,.modal-close,.gal-count,.art-img .ai-count,#fs-img-prev,#fs-img-next,#fs-img-close,#fs-img-meta{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+  .article-card,.hero-card,.sidebar-box{animation:none!important;}
+}
+@media (hover:none){
+  .article-card:hover,.hero-card:hover,.hero-main:hover{transform:none!important;box-shadow:var(--shadow)!important;}
+  .article-card:hover img,.hero-card:hover img,.hero-main:hover img{transform:none!important;}
+}
+
+/* ===== save button: icon only on phones ===== */
+.sv-on{color:var(--primary)!important;border-color:var(--primary)!important;}
+.sv-on svg{fill:currentColor;}
+@media (max-width:640px){
+  .sv-txt{display:none;}
+  #modal-body [id^="save-btn-"]{padding:8px 11px!important;min-width:40px;min-height:36px;justify-content:center;}
+}
+
+/* ===== share card v2 ===== */
+#share-modal-overlay .share-modal-content{max-width:400px!important;border-radius:26px!important;background:var(--surface)!important;border:1px solid var(--border)!important;box-shadow:0 30px 80px rgba(0,0,0,.35)!important;overflow:hidden;}
+#share-modal-overlay .share-modal-header{padding:1.1rem 1.25rem!important;border-bottom:1px solid var(--border)!important;}
+#share-modal-overlay .share-modal-header h3{font-size:1.1rem!important;font-weight:800;color:var(--text)!important;margin:0;}
+#share-modal-overlay .share-modal-body{padding:1.1rem 1.25rem 1.4rem!important;}
+.share-preview{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:16px;background:var(--bg);margin-bottom:1.15rem;}
+.share-preview img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex-shrink:0;}
+.share-preview .sp-txt{min-width:0;}
+.share-preview .sp-t{font-size:.85rem;font-weight:700;line-height:1.4;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.share-preview .sp-d{font-size:.7rem;color:var(--text-subtle);margin-top:3px;font-weight:600;letter-spacing:.02em;}
+#share-modal-overlay .share-grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;max-width:none!important;margin:0 0 1.2rem!important;}
+#share-modal-overlay .share-btn{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;min-height:0!important;height:auto!important;padding:6px 0!important;gap:8px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;border-radius:14px;cursor:pointer;}
+#share-modal-overlay .share-btn .share-ic{font-style:normal;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--t);color:var(--b);transition:transform .22s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s,box-shadow .2s;}
+#share-modal-overlay .share-btn .share-ic svg{width:26px;height:26px;fill:currentColor!important;transform:none!important;}
+#share-modal-overlay .share-btn[data-platform="gmail"] .share-ic{border:1px solid var(--border);}
+#share-modal-overlay .share-btn[data-platform="gmail"] .share-ic svg{width:30px;height:30px;}
+#share-modal-overlay .share-btn:hover .share-ic{background:var(--b);color:#fff;transform:translateY(-4px) scale(1.06);box-shadow:0 12px 26px var(--g);}
+#share-modal-overlay .share-btn[data-platform="gmail"]:hover .share-ic{background:#fff;}
+#share-modal-overlay .share-btn:active .share-ic{transform:scale(.95);}
+#share-modal-overlay .share-btn .share-lbl{font-size:.72rem;font-weight:700;color:var(--text-muted)!important;transition:color .15s;}
+#share-modal-overlay .share-btn:hover .share-lbl{color:var(--text)!important;}
+[data-theme="dark"] #share-modal-overlay .share-btn[data-platform="x"]{--b:#f1f5f9;--t:rgba(241,245,249,.12);--g:rgba(255,255,255,.2);}
+[data-theme="dark"] #share-modal-overlay .share-btn[data-platform="x"]:hover .share-ic{color:#0f0f1a;}
+#share-modal-overlay .share-copy-section{border-top:1px solid var(--border);padding-top:1rem;}
+#share-modal-overlay .share-copy-box input{border-radius:12px!important;font-size:.8rem;}
+#share-modal-overlay .btn-copy-link{border-radius:12px;padding:.65rem 1rem;}
+@media (max-width:360px){#share-modal-overlay .share-grid{grid-template-columns:repeat(2,1fr)!important;}}
+@media (max-width:480px){#share-modal-overlay .share-modal-body{padding-bottom:calc(1.6rem + env(safe-area-inset-bottom))!important;}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"EndLess News","url":"https://endlessnews.lk/","logo":"https://endlessnews.lk/logo-og.png","sameAs":["https://www.facebook.com/profile.php?id=61595124984699","https://www.instagram.com/endlessnewslk/","https://tiktok.com/@endlessnews.lk"]}</script>
 </head>
 <body>
     <!-- Top Bar -->
@@ -2761,7 +2814,7 @@ button,
             <div class="flex gap-2" style="font-size: 0.8rem; align-items: center;">
                 <span>Edition: Global</span>
                 <span>|</span>
-                <span id="weather">☀️ 24°C</span>
+                <span id="weather"></span>
                 <span>|</span>
                 <div class="lang-selector">
                     <button class="lang-btn active" data-lang="ta">தமிழ்</button>
@@ -2772,13 +2825,9 @@ button,
     </div>
 
     <!-- Header Ad Banner -->
-    <div class="container" id="header-ad-container" style="padding-top: 1rem;">
+    <div class="container" id="header-ad-container" style="padding-top: 1rem; display:none;">
         <div class="ad-slot-label">Advertisement</div>
         <div class="ad-slot ad-slot-header" id="ad-slot-header">
-            <div class="ad-slot-placeholder">
-                <span>📢</span>
-                <span>Header Ad Space</span>
-            </div>
         </div>
     </div>
 
@@ -2827,16 +2876,17 @@ button,
     </section>
 
     <!-- Main Content -->
+    <noscript><div style="padding:2rem 1rem;text-align:center;line-height:1.8;">
+        <h1 style="font-size:1.3rem;">EndLess News</h1>
+        <p>Sri Lanka's Tamil &amp; English news portal — breaking news, politics, sports and technology. Please enable JavaScript to read the latest stories.</p>
+        <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></p>
+    </div></noscript>
     <main class="container main-layout">
         <div class="main-content">
             <h2 class="section-title" id="feed-title" data-key="latest_news">சமீபத்திய செய்திகள்</h2>
             <div class="news-grid" id="news-grid"></div>
             <!-- Inline Ad -->
-            <div class="ad-slot ad-slot-inline" id="ad-slot-inline">
-                <div class="ad-slot-placeholder">
-                    <span>📢</span>
-                    <span>In-Feed Ad Space</span>
-                </div>
+            <div class="ad-slot ad-slot-inline" id="ad-slot-inline" style="display:none;">
             </div>
             <div class="load-more" id="load-more-wrap">
                 <button class="btn" id="load-more-btn" data-key="load_more">மேலும் கட்டுரைகள் ↓</button>
@@ -2844,11 +2894,7 @@ button,
         </div>
 
         <aside class="sidebar">
-            <div class="ad-slot ad-slot-sidebar" id="ad-slot-sidebar">
-                <div class="ad-slot-placeholder">
-                    <span>📢</span>
-                    <span>Sidebar Ad Space</span>
-                </div>
+            <div class="ad-slot ad-slot-sidebar" id="ad-slot-sidebar" style="display:none;">
             </div>
             <div class="sidebar-box">
                 <h3 data-key="trending">🔥 பிரபலமானவை</h3>
@@ -2876,11 +2922,7 @@ button,
             <button class="modal-close" id="modal-close">&times;</button>
             <div id="modal-body"></div>
             <!-- Modal Ad Slot -->
-            <div class="ad-slot ad-slot-modal" id="ad-slot-modal">
-                <div class="ad-slot-placeholder">
-                    <span>📢</span>
-                    <span>Article Ad Space</span>
-                </div>
+            <div class="ad-slot ad-slot-modal" id="ad-slot-modal" style="display:none;">
             </div>
         </div>
     </div>
@@ -2907,11 +2949,11 @@ button,
                 <div>
                     <h4 data-key="footer_company">நிறுவனம்</h4>
                     <ul>
-                        <li data-key="about_us">எங்களைப் பற்றி</li>
+                        <li data-key="about_us"><a href="about.html">எங்களைப் பற்றி</a></li>
                         <li data-key="careers">வேலைவாய்ப்பு</li>
                         <li data-key="ethics">பொருளாதார ஒழுக்கம்</li>
-                        <li data-key="contact">தொடர்பு</li>
-                        <li data-key="advertise">விளம்பரம்</li>
+                        <li data-key="contact"><a href="contact.html">தொடர்பு</a></li>
+                        <li data-key="advertise"><a href="advertise.html">விளம்பரம்</a></li>
                     </ul>
                 </div>      
                 <div>
@@ -2926,7 +2968,7 @@ button,
                 </div>
             </div>
             <div class="footer-bottom">
-                © <span id="year"></span> <span class="logo-end">End</span><span class="logo-less">Less</span>. <span data-key="rights">அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை</span>. | <span data-key="privacy">தனியுரிமைக் கொள்கை</span> | <span data-key="terms">விதிமுறைகள்</span>
+                © <span id="year"></span> <span class="logo-end">End</span><span class="logo-less">Less</span>. <span data-key="rights">அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை</span>. | <span data-key="privacy"><a href="privacy.html">தனியுரிமைக் கொள்கை</a></span> | <span data-key="terms"><a href="terms.html">விதிமுறைகள்</a></span>
             </div>
         </div>
     </footer>
@@ -3236,7 +3278,7 @@ function wireNewsletterBox() {
 
     function armImages(scope) {
         (scope || document).querySelectorAll('img').forEach(function(img) {
-            if (img.dataset.arm) return; img.dataset.arm = '1';
+            if (img.dataset.arm) return; img.dataset.arm = '1'; try { img.decoding = 'async'; } catch (e) {}
             function show() { img.classList.add('ld'); }
             // Instant if already loaded
             if (img.complete && img.naturalWidth > 0) { show(); return; }
@@ -3286,7 +3328,7 @@ function wireNewsletterBox() {
     sp.innerHTML =
         // Ring spinner around logo — conic gradient, rotating
         '<div style="position:relative;width:110px;height:110px;">' +
-        '<div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#dc2626,transparent 65%);animation:spinRing 1s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));"></div>' +
+        '<div style="position:absolute;inset:0;border-radius:50%;border:5px solid rgba(220,38,38,0.15);border-top-color:#dc2626;box-sizing:border-box;animation:spinRing .9s linear infinite;will-change:transform;"></div>' +
         // "E" — header logo-la irukka same brand font (Playfair Display 900)
         '<div id="splash-logo-e" style="position:absolute;inset:10px;border-radius:22px;background:linear-gradient(135deg,#e11d48,#be123c);display:flex;align-items:center;justify-content:center;font-family:\'Playfair Display\',Georgia,\'Times New Roman\',serif;font-weight:900;font-size:44px;color:transparent;box-shadow:0 10px 30px rgba(225,29,72,0.35);">E</div>' +
         '</div>' +
@@ -3931,7 +3973,7 @@ function renderCategories() {
 
 function renderAds() {
     // 📊 Impression tracking (one per render cycle)
-    try { adTrack(null, 'view'); } catch (e) {}
+    try { if (!window._adViewTracked) { window._adViewTracked = true; adTrack(null, 'view'); } } catch (e) {}
     // 🔥 Only ads that are (a) active AND (b) inside their start/end date window
     var now = new Date();
     const activeAds = adsData.filter(function(a) {
@@ -4461,7 +4503,7 @@ function toggleSaveArticle(id) {
     if (i > -1) { list.splice(i, 1); } else { list.push(String(id)); }
     try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch (e) {}
     var btn = document.getElementById('save-btn-' + id);
-    if (btn) btn.innerHTML = IC.bookmark + ' ' + (i > -1 ? (currentLang === 'ta' ? 'சேமி' : 'Save') : (currentLang === 'ta' ? 'சேமித்தது' : 'Saved'));
+    if (btn) { btn.innerHTML = IC.bookmark + '<span class="sv-txt"> ' + (i > -1 ? (currentLang === 'ta' ? 'சேமி' : 'Save') : (currentLang === 'ta' ? 'சேமித்தது' : 'Saved')) + '</span>'; btn.classList.toggle('sv-on', i === -1); }
     var msg = i > -1 ? (currentLang === 'ta' ? 'அகற்றப்பட்டது' : 'Removed') : (currentLang === 'ta' ? '✅ சேமிக்கப்பட்டது!' : '✅ Saved!');
     // Toast fallback — main site-la showToast illa (dashboard only), so inline toast
     if (typeof showToast === 'function') { showToast(msg, 'success'); }
@@ -4969,7 +5011,7 @@ function openArticle(id) {
                     <span>${IC.calendar} ${new Date(article.date).toLocaleDateString()}</span>
                     <span>${IC.tag} ${escapeHtml(getLocalized(article, 'category'))}</span>
                     <span>${IC.clock} ${readingTime(processedContent)} ${currentLang === 'ta' ? 'நிமிடம்' : 'min read'}</span>
-                    <button onclick="toggleSaveArticle('${article.id}')" id="save-btn-${article.id}" style="background:none;border:1px solid var(--border);border-radius:999px;padding:3px 12px;cursor:pointer;font-size:0.8rem;color:var(--text-muted);white-space:nowrap;display:inline-flex;align-items:center;gap:4px;">${IC.bookmark} ${isArticleSaved(article.id) ? (currentLang === 'ta' ? 'சேமித்தது' : 'Saved') : (currentLang === 'ta' ? 'சேமி' : 'Save')}</button>
+                    <button onclick="toggleSaveArticle('${article.id}')" id="save-btn-${article.id}" aria-label="Save" class="${isArticleSaved(article.id) ? 'sv-on' : ''}" style="background:none;border:1px solid var(--border);border-radius:999px;padding:3px 12px;cursor:pointer;font-size:0.8rem;color:var(--text-muted);white-space:nowrap;display:inline-flex;align-items:center;gap:4px;">${IC.bookmark}<span class="sv-txt"> ${isArticleSaved(article.id) ? (currentLang === 'ta' ? 'சேமித்தது' : 'Saved') : (currentLang === 'ta' ? 'சேமி' : 'Save')}</span></button>
                     <span style="margin-left:auto;display:flex;gap:4px;">
                         <button onclick="adjustFontSize(-1)" title="Smaller" style="background:none;border:1px solid var(--border);border-radius:6px;width:30px;height:30px;cursor:pointer;color:var(--text);font-size:0.75rem;">A-</button>
                         <button onclick="adjustFontSize(0)" title="Normal" style="background:none;border:1px solid var(--border);border-radius:6px;width:30px;height:30px;cursor:pointer;color:var(--text);font-size:0.85rem;">A</button>
@@ -5164,20 +5206,23 @@ function shareArticle(id) {
                     <button class="modal-close" onclick="closeShareModal()" aria-label="Close">&times;</button>
                 </div>
                 <div class="share-modal-body">
-                    <div class="share-grid" style="grid-template-columns:repeat(3,1fr);">
-                        <button class="share-btn" data-platform="facebook" onclick="performShare('facebook')">
-                            <svg viewBox="0 0 24 24" fill="#fb7185" stroke="none" style="width:28px;height:28px;"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07"/></svg>
-                            <span>Facebook</span>
+                    <div class="share-preview">
+                        <img id="share-prev-img" alt="" src="">
+                        <div class="sp-txt"><div class="sp-t" id="share-prev-title"></div><div class="sp-d">endlessnews.lk</div></div>
+                    </div>
+                    <div class="share-grid">
+                        <button class="share-btn" data-platform="facebook" style="--b:#1877F2;--t:rgba(24,119,242,.12);--g:rgba(24,119,242,.4)" onclick="performShare('facebook')" aria-label="Facebook">
+                            <i class="share-ic"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07"/></svg></i><small class="share-lbl">Facebook</small>
                         </button>
-                        <button class="share-btn" data-platform="whatsapp" onclick="performShare('whatsapp')">
-                            <svg viewBox="0 0 24 24" fill="#fb7185" stroke="none" style="width:28px;height:28px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                            <span>WhatsApp</span>
+                        <button class="share-btn" data-platform="whatsapp" style="--b:#25D366;--t:rgba(37,211,102,.14);--g:rgba(37,211,102,.4)" onclick="performShare('whatsapp')" aria-label="WhatsApp">
+                            <i class="share-ic"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></i><small class="share-lbl">WhatsApp</small>
                         </button>
-                        <button class="share-btn" data-platform="x" onclick="performShare('x')">
-                            <svg viewBox="0 0 24 24" fill="#fb7185" stroke="none" style="width:26px;height:26px;"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg>
-                            <span>X</span>
+                        <button class="share-btn" data-platform="x" style="--b:#0f0f1a;--t:rgba(15,15,26,.08);--g:rgba(0,0,0,.3)" onclick="performShare('x')" aria-label="X">
+                            <i class="share-ic"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg></i><small class="share-lbl">X</small>
                         </button>
-                        
+                        <button class="share-btn" data-platform="gmail" style="--b:#EA4335;--t:#ffffff;--g:rgba(234,67,53,.3)" onclick="performShare('gmail')" aria-label="Gmail">
+                            <i class="share-ic"><svg viewBox="0 0 48 48"><path fill="#4caf50" d="M45,16.2l-5,2.75l-5,4.75L35,40h7c1.657,0,3-1.343,3-3V16.2z"/><path fill="#1e88e5" d="M3,16.2l3.614,1.71L13,23.7V40H6c-1.657,0-3-1.343-3-3V16.2z"/><polygon fill="#e53935" points="35,11.2 24,19.45 13,11.2 12,17 13,23.7 24,31.95 35,23.7 36,17"/><path fill="#c62828" d="M3,12.298V16.2l10,7.5V11.2L9.876,8.859C9.132,8.301,8.228,8,7.298,8h0C4.924,8,3,9.924,3,12.298z"/><path fill="#fbc02d" d="M45,12.298V16.2l-10,7.5V11.2l3.124-2.341C38.868,8.301,39.772,8,40.702,8h0C43.076,8,45,9.924,45,12.298z"/></svg></i><small class="share-lbl">Gmail</small>
+                        </button>
                     </div>
                     <div class="share-copy-section">
                         <p class="share-copy-label">Or copy link</p>
@@ -5200,6 +5245,15 @@ function shareArticle(id) {
     }
 
     shareOverlay.dataset.articleId = id;
+    // 🎴 Fill preview card + refresh texts for the CURRENT language every time it opens
+    var _pi = document.getElementById('share-prev-img');
+    if (_pi) { _pi.src = article.image || ''; _pi.style.display = article.image ? 'block' : 'none'; }
+    var _pt = document.getElementById('share-prev-title');
+    if (_pt) _pt.textContent = getLocalized(article, 'title') || '';
+    var _ph = shareOverlay.querySelector('.share-modal-header h3');
+    if (_ph) _ph.textContent = TRANSLATIONS[currentLang].share_article || 'Share';
+    var _cl = shareOverlay.querySelector('.share-copy-label');
+    if (_cl) _cl.textContent = currentLang === 'ta' ? 'அல்லது இணைப்பை நகலெடு' : 'Or copy link';
 
     const title = getLocalized(article, 'title') || 'EndLess News';
         const cloudUrl = 'https://endlessnews.lk/news/' + encodeURIComponent(id) + '?lang=' + encodeURIComponent(currentLang); // Worker Custom Domain
@@ -5249,6 +5303,12 @@ function performShare(platform) {
         case 'whatsapp':
             shareUrl = `https://wa.me/?text=${encodeURIComponent(shareText + cloudUrl)}`;
             break;
+        case 'gmail':
+            var _gs = encodeURIComponent(title), _gb = encodeURIComponent(shareText + cloudUrl);
+            shareUrl = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+                ? 'mailto:?subject=' + _gs + '&body=' + _gb
+                : 'https://mail.google.com/mail/?view=cm&fs=1&su=' + _gs + '&body=' + _gb;
+            break;
         case 'telegram':
             shareUrl = `https://t.me/share/url?url=${encodeURIComponent(cloudUrl)}&text=${encodeURIComponent(title)}`;
             break;
@@ -5258,9 +5318,13 @@ function performShare(platform) {
     }
 
     if (shareUrl) {
-        const win = window.open(shareUrl, '_blank', 'width=600,height=500,top=100,left=100');
-        // Popup blocked → navigate in same tab instead of failing silently
-        if (!win) window.location.href = shareUrl;
+        if (shareUrl.indexOf('mailto:') === 0) {
+            window.location.href = shareUrl;   // opens the Gmail / mail app directly on phones
+        } else {
+            const win = window.open(shareUrl, '_blank', 'width=600,height=500,top=100,left=100');
+            // Popup blocked → navigate in same tab instead of failing silently
+            if (!win) window.location.href = shareUrl;
+        }
     }
 
     closeShareModal();
@@ -5396,19 +5460,50 @@ function initWeather() {
     var weatherEl = document.getElementById('weather');
     if (!weatherEl) return;
 
+    // 🎨 Colourful emoji-style weather icons (same look on every phone / laptop)
+    var WXD = '<defs>' +
+        '<radialGradient id="wxS" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#FFE96B"/><stop offset="1" stop-color="#FF9F0A"/></radialGradient>' +
+        '<linearGradient id="wxM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE98A"/><stop offset="1" stop-color="#F2B01E"/></linearGradient>' +
+        '<linearGradient id="wxC" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="50"><stop offset="0" stop-color="#EAF1FA"/><stop offset="1" stop-color="#A9BCD3"/></linearGradient>' +
+        '<linearGradient id="wxD" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="50"><stop offset="0" stop-color="#C9D4E1"/><stop offset="1" stop-color="#7F90A6"/></linearGradient>' +
+        '</defs>';
+    function wxSvg(inner) {
+        return '<svg viewBox="0 0 64 64" aria-hidden="true" style="width:1.55em;height:1.55em;display:inline-block;flex-shrink:0;vertical-align:middle;filter:drop-shadow(0 1px 1.5px rgba(30,41,59,.3));">' + WXD + inner + '</svg>';
+    }
+    function wxCloud(fill, tf) {
+        return '<g transform="' + tf + '" fill="url(#' + fill + ')"><circle cx="22" cy="40" r="9"/><circle cx="33" cy="33" r="12"/><circle cx="45" cy="39" r="9"/><rect x="22" y="37" width="23" height="12" rx="6"/></g>';
+    }
+    function wxSun(tf) {
+        return '<g transform="' + tf + '"><g stroke="#FFB300" stroke-width="3.6" stroke-linecap="round">' +
+            '<line x1="32" y1="13" x2="32" y2="6"/><line x1="45.4" y1="18.6" x2="50.4" y2="13.6"/><line x1="51" y1="32" x2="58" y2="32"/><line x1="45.4" y1="45.4" x2="50.4" y2="50.4"/>' +
+            '<line x1="32" y1="51" x2="32" y2="58"/><line x1="18.6" y1="45.4" x2="13.6" y2="50.4"/><line x1="13" y1="32" x2="6" y2="32"/><line x1="18.6" y1="18.6" x2="13.6" y2="13.6"/></g>' +
+            '<circle cx="32" cy="32" r="13" fill="url(#wxS)"/></g>';
+    }
+    function wxMoon(tf) {
+        return '<g transform="' + tf + '"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="url(#wxM)" transform="translate(8 8) scale(2)"/></g>';
+    }
+    var WX = {
+        sun:       wxSvg(wxSun('')),
+        moon:      wxSvg(wxMoon('') + '<path d="M51 12l1.6 3.6 3.6 1.6-3.6 1.6L51 22l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#FFD84D"/>'),
+        cloudSun:  wxSvg(wxSun('translate(-8 -9) scale(.8)') + wxCloud('wxC', 'translate(6 6) scale(.9)')),
+        cloudMoon: wxSvg(wxMoon('translate(-6 -10) scale(.78)') + wxCloud('wxC', 'translate(6 6) scale(.9)')),
+        cloud:     wxSvg(wxCloud('wxC', 'translate(0 3)')),
+        rain:      wxSvg(wxCloud('wxD', 'translate(4 -2) scale(.9)') + '<g stroke="#2F9BFF" stroke-width="3.6" stroke-linecap="round"><line x1="23" y1="47" x2="20" y2="56"/><line x1="33" y1="47" x2="30" y2="56"/><line x1="43" y1="47" x2="40" y2="56"/></g>'),
+        snow:      wxSvg(wxCloud('wxC', 'translate(4 -2) scale(.9)') + '<g fill="#5BB5FF"><circle cx="23" cy="50" r="2.9"/><circle cx="33" cy="56" r="2.9"/><circle cx="43" cy="50" r="2.9"/></g>'),
+        thunder:   wxSvg(wxCloud('wxD', 'translate(4 -2) scale(.9)') + '<path d="M36 40 L27 53 L33.5 53 L30.5 62 L42 47.5 L35.5 47.5 L39 40 Z" fill="#FFC71F" stroke="#E69A00" stroke-width="1" stroke-linejoin="round"/>'),
+        fog:       wxSvg(wxCloud('wxC', 'translate(4 -2) scale(.9)') + '<g stroke="#9DB0C6" stroke-width="3.6" stroke-linecap="round"><line x1="18" y1="48" x2="46" y2="48"/><line x1="24" y1="55" x2="52" y2="55"/></g>')
+    };
     function wEmoji(code, isDay) {
-        // 🎨 Professional SVG icons — day/night aware
-        if (code === 0) return isDay ? IC.sun : IC.moon;
-        if (code <= 2) return isDay ? IC.cloudSun : IC.cloudMoon;
-        if (code === 3) return IC.cloud;
-        if (code === 45 || code === 48) return IC.fog;
-        if (code >= 51 && code <= 57) return IC.rain;
-        if (code >= 61 && code <= 67) return IC.rain;
-        if (code >= 71 && code <= 77) return IC.snow;
-        if (code >= 80 && code <= 82) return IC.rain;
-        if (code >= 85 && code <= 86) return IC.snow;
-        if (code >= 95) return IC.thunder;
-        return isDay ? IC.sun : IC.moon;
+        if (code === 0) return isDay ? WX.sun : WX.moon;
+        if (code <= 2) return isDay ? WX.cloudSun : WX.cloudMoon;
+        if (code === 3) return WX.cloud;
+        if (code === 45 || code === 48) return WX.fog;
+        if (code >= 51 && code <= 67) return WX.rain;
+        if (code >= 71 && code <= 77) return WX.snow;
+        if (code >= 80 && code <= 82) return WX.rain;
+        if (code >= 85 && code <= 86) return WX.snow;
+        if (code >= 95) return WX.thunder;
+        return isDay ? WX.sun : WX.moon;
     }
 
     function show(lat, lon, city) {
@@ -5420,7 +5515,7 @@ function initWeather() {
                 var t = Math.round(d.current_weather.temperature);
                 var isDay = d.current_weather.is_day === 1;
                 var loc = city ? ' ' + city : '';
-                weatherEl.innerHTML = wEmoji(d.current_weather.weathercode, isDay) + ' ' + t + '°C' + '<span style="opacity:0.85">' + loc + '</span>';
+                weatherEl.innerHTML = wEmoji(d.current_weather.weathercode, isDay) + '<span>' + t + '°C</span>' + (city ? '<span style="opacity:0.85">' + escapeHtml(city) + '</span>' : '');
                 try {
                     localStorage.setItem('endless_weather', JSON.stringify({
                         t: t, code: d.current_weather.weathercode, isDay: isDay, city: city, ts: Date.now()
@@ -5433,8 +5528,8 @@ function initWeather() {
     try {
         var cached = JSON.parse(localStorage.getItem('endless_weather'));
         if (cached && Date.now() - cached.ts < 1800000) {
-            weatherEl.innerHTML = wEmoji(cached.code, cached.isDay) + ' ' + cached.t + '°C' +
-                (cached.city ? '<span style="opacity:0.85"> ' + cached.city + '</span>' : '');
+            weatherEl.innerHTML = wEmoji(cached.code, cached.isDay) + '<span>' + cached.t + '°C</span>' +
+                (cached.city ? '<span style="opacity:0.85">' + escapeHtml(cached.city) + '</span>' : '');
         }
     } catch (e) {}
 
@@ -5448,7 +5543,9 @@ function initWeather() {
         }).catch(function() {});
 
     // 📍 GPS refine — ALLOW pannalana exact location (Al Hasa stable-a irukkum)
-    if (navigator.geolocation) {
+    if (navigator.geolocation && navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then(function(perm) {
+        if (perm.state !== 'granted') return;   // never pop a permission prompt on page load
         navigator.geolocation.getCurrentPosition(function(pos) {
             // Reverse geocode for city name (nominatim — free)
             fetch('https://nominatim.openstreetmap.org/reverse?lat=' + pos.coords.latitude +
@@ -5459,7 +5556,8 @@ function initWeather() {
                     show(pos.coords.latitude, pos.coords.longitude, city);
                 })
                 .catch(function() { show(pos.coords.latitude, pos.coords.longitude, ''); });
-        }, function() { /* denied — IP location stays */ }, { timeout: 8000, enableHighAccuracy: true });
+        }, function() { /* IP location stays */ }, { timeout: 8000, enableHighAccuracy: false });
+      }).catch(function() {});
     }
 }
 
@@ -5806,11 +5904,7 @@ addEventListener('DOMContentLoaded', async () => {
 
     renderDate(); // 📅 respects saved language (ta/en)
 
-    initWeather(); // 🌤️ real-time weather by visitor location
     wireNewsletterBox(); // 📬 newsletter subscribe
-
-    initTheme();
-    setLanguage(currentLang);
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
@@ -5993,29 +6087,16 @@ addEventListener('DOMContentLoaded', async () => {
         bookmarkBtn.className = 'icon-btn';
         bookmarkBtn.title = 'Saved Articles';
         bookmarkBtn.setAttribute('aria-label', 'Saved articles');
-        bookmarkBtn.style.cssText = 'margin-right:8px;';
+        bookmarkBtn.style.cssText = '';
         bookmarkBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
         bookmarkBtn.onclick = function() { openSavedPage(); };
 
-        // ⭐ PC ONLY — hide on mobile (mobile users use hamburger menu)
-        if (window.innerWidth >= 1024) {
-            themeBtn.parentNode.insertBefore(bookmarkBtn, themeBtn);
-        }
+        themeBtn.parentNode.insertBefore(bookmarkBtn, themeBtn);   // icon only — mobile + desktop
     }
     injectBookmarkButton();
     setTimeout(injectBookmarkButton, 1000);  // Retry after DOM ready
 
-    // 🔖 Mobile menu-la "My Saved" link inject (index.html touch pannama)
-    try {
-        var mnav = document.getElementById('mobile-nav');
-        var mul = mnav && mnav.querySelector('ul');
-        if (mul && !document.getElementById('mnav-saved-link')) {
-            var li = document.createElement('li');
-            li.id = 'mnav-saved-link';
-            li.innerHTML = "<a href='#' style='color:#e11d48;font-weight:700;display:inline-flex;align-items:center;gap:5px;' onclick='event.preventDefault();closeMobileMenu();openSavedPage();'>" + IC.bookmark + " <span class='sv-label'>" + (currentLang === 'ta' ? 'சேமித்தவை' : 'Saved') + "</span></a>";
-            mul.appendChild(li);
-        }
-    } catch (e) {}
+    // (Saved link removed from the mobile menu — header bookmark icon is used on every screen)
 
     const urlParams = new URLSearchParams(window.location.search);
     // 🏷️ Footer cross-page jump: ?cat=World → auto-filter that category
