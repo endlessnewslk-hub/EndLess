@@ -763,7 +763,7 @@ function initParticles() {
     }
 
     // Create particles
-    const particleCount = Math.min(50, Math.floor((canvas.width * canvas.height) / 15000));
+    const particleCount = Math.min(window.innerWidth < 768 ? 18 : 40, Math.floor((canvas.width * canvas.height) / 15000));
     for (let i = 0; i < particleCount; i++) {
         particles.push(new Particle());
     }
@@ -790,6 +790,7 @@ function initParticles() {
 
     // Animation loop
     function animate() {
+        if (document.hidden) { animationId = requestAnimationFrame(animate); return; }
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         particles.forEach(p => {
@@ -797,7 +798,7 @@ function initParticles() {
             p.draw();
         });
 
-        drawConnections();
+        if (window.innerWidth >= 768) drawConnections();
         animationId = requestAnimationFrame(animate);
     }
 
